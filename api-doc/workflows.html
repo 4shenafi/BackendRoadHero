@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workflows — RoadHero API</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="workflows.html" class="sidebar-link active"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header">
+  <h1><i data-lucide="git-branch" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-primary);"></i> Integration Workflows</h1>
+  <p class="subtitle">End-to-end flows for common integration scenarios.</p>
+</div>
+
+<h2>1. Driver Registration → First Service Request</h2>
+<div class="steps">
+  <div class="step"><h3>Register</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/driver/auth/register</code></p>
+    <div class="code-block"><pre>{ "phone_number": "+251911223344", "full_name": "Abebe", "password": "Secure123!" }</pre></div>
+    <p>Response includes <code>debug_code</code> (in dev) for OTP verification.</p>
+  </div>
+  <div class="step"><h3>Verify OTP</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/driver/auth/verify-otp</code></p>
+    <div class="code-block"><pre>{ "phone_number": "+251911223344", "otp": "123456" }</pre></div>
+  </div>
+  <div class="step"><h3>Login</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/driver/auth/login</code></p>
+    <div class="code-block"><pre>{ "phone_number": "+251911223344", "password": "Secure123!" }
+// Save: token → access_token, refresh → refresh_token</pre></div>
+  </div>
+  <div class="step"><h3>Add Vehicle</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/driver/vehicles/</code></p>
+    <div class="code-block"><pre>{ "make_id": 1, "model_id": 1, "year": 2020, "plate_number": "AA-12345" }</pre></div>
+  </div>
+  <div class="step"><h3>Find Nearby Providers</h3><p><span class="method-badge method-get">GET</span> <code>/api/v1/driver/providers/nearby?lat=9.01&lng=38.75&radius_km=10</code></p></div>
+  <div class="step"><h3>Create Service Request</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/driver/requests/</code></p>
+    <div class="code-block"><pre>{
+  "provider_id": 5, "service_type_id": 1, "vehicle_id": 1,
+  "description": "Flat tire", "is_scheduled": false,
+  "location": { "lat": 9.01, "lng": 38.75, "address": "Bole Road" }
+}</pre></div>
+  </div>
+  <div class="step"><h3>Track → Review</h3><p>Track with <code>GET /requests/{id}/tracking</code>, then review with <code>POST /requests/{id}/reviews</code></p></div>
+</div>
+<hr>
+
+<h2>2. Provider Onboarding → First Job</h2>
+<div class="steps">
+  <div class="step"><h3>Register Provider</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/auth/register</code></p></div>
+  <div class="step"><h3>Set Business Details</h3><p><span class="method-badge method-put">PUT</span> <code>/api/v1/provider/onboarding/business</code></p></div>
+  <div class="step"><h3>Set Location</h3><p><span class="method-badge method-put">PUT</span> <code>/api/v1/provider/onboarding/location</code></p></div>
+  <div class="step"><h3>Submit Verification Docs</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/onboarding/submit-verification</code></p></div>
+  <div class="step"><h3>Go Online</h3><p><span class="method-badge method-patch">PATCH</span> <code>/api/v1/provider/profile/availability</code> → <code>{"is_online": true}</code></p></div>
+  <div class="step"><h3>Accept Job</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/jobs/{id}/accept</code></p></div>
+  <div class="step"><h3>Update Status → Finalize</h3><p><span class="method-badge method-patch">PATCH</span> status through EN_ROUTE → ARRIVED → IN_PROGRESS, then <span class="method-badge method-post">POST</span> <code>/jobs/{id}/finalize</code></p></div>
+</div>
+<hr>
+
+<h2>3. Job Lifecycle (State Machine)</h2>
+<div class="code-block"><pre>PENDING → ACCEPTED → EN_ROUTE → ARRIVED → IN_PROGRESS → COMPLETED
+    ↓         ↓                    ↓
+  REJECTED  CANCELLED           DIAGNOSING 
+                                   ↓
+                              QUOTE_PENDING 
+                                   ↓
+                              QUOTE_ACCEPTED 
+                                   ↓
+                              IN_PROGRESS → COMPLETED</pre></div>
+<table>
+  <thead><tr><th>Transition</th><th>Who</th><th>Endpoint</th></tr></thead>
+  <tbody>
+    <tr><td>PENDING → ACCEPTED</td><td>Provider</td><td>POST /jobs/{id}/accept</td></tr>
+    <tr><td>PENDING → REJECTED</td><td>Provider</td><td>POST /jobs/{id}/reject</td></tr>
+    <tr><td>PENDING → CANCELLED</td><td>Driver</td><td>PATCH /requests/{id}/cancel</td></tr>
+    <tr><td>ACCEPTED → EN_ROUTE</td><td>Provider</td><td>PATCH /jobs/{id}/status</td></tr>
+    <tr><td>EN_ROUTE → ARRIVED</td><td>Provider</td><td>PATCH /jobs/{id}/status</td></tr>
+    <tr><td>ARRIVED → IN_PROGRESS</td><td>Provider/Tech</td><td>PATCH /jobs/{id}/status</td></tr>
+    <tr><td style="background:rgba(74,222,128,0.08);">ARRIVED → DIAGNOSING 🆕</td><td>Technician</td><td>PATCH /tech/jobs/{id}/status</td></tr>
+    <tr><td style="background:rgba(74,222,128,0.08);">DIAGNOSING → QUOTE_PENDING 🆕</td><td>System</td><td>POST /quotes/{id}/submit</td></tr>
+    <tr><td style="background:rgba(74,222,128,0.08);">QUOTE_PENDING → QUOTE_ACCEPTED 🆕</td><td>Driver</td><td>POST /quotes/{id}/approve</td></tr>
+    <tr><td style="background:rgba(74,222,128,0.08);">QUOTE_ACCEPTED → IN_PROGRESS 🆕</td><td>Technician</td><td>PATCH /tech/jobs/{id}/status</td></tr>
+    <tr><td>IN_PROGRESS → COMPLETED</td><td>Provider</td><td>POST /jobs/{id}/finalize</td></tr>
+  </tbody>
+</table>
+<hr>
+
+<h2>4. Quote Lifecycle 🆕</h2>
+<div class="steps">
+  <div class="step"><h3>Technician Diagnoses</h3><p><span class="method-badge method-patch">PATCH</span> <code>/api/v1/provider/tech/jobs/{id}/status</code> → <code>{"status": "DIAGNOSING"}</code></p></div>
+  <div class="step"><h3>Create Quote</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/jobs/{id}/quotes</code></p></div>
+  <div class="step"><h3>Add Items</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/quotes/{id}/items</code> — add parts and labor</p></div>
+  <div class="step"><h3>Submit to Driver</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/quotes/{id}/submit</code> — driver gets push notification</p></div>
+  <div class="step"><h3>Driver Approves</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/quotes/{id}/approve</code> — inventory auto-deducted</p></div>
+  <div class="step"><h3>Resume Work</h3><p><span class="method-badge method-patch">PATCH</span> <code>/api/v1/provider/tech/jobs/{id}/status</code> → <code>{"status": "IN_PROGRESS"}</code></p></div>
+  <div class="step"><h3>Finalize</h3><p><span class="method-badge method-post">POST</span> <code>/api/v1/provider/jobs/{id}/finalize</code></p></div>
+</div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="assets/js/app.js"></script>
+</body></html>

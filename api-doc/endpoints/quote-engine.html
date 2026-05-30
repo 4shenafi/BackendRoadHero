@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quote Engine — RoadHero API</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="../index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="../index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="../authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="../concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="../endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="../endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="../endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="../endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="../endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="../endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="../endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="../endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="../endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="../endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="../endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="../endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="../endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="../endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="../endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="../endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="../endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="../endpoints/quote-engine.html" class="sidebar-link active"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="../endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="../endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="../workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="../errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="../postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header"><h1><i data-lucide="receipt" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-green);"></i> Quote Engine</h1>
+<p class="subtitle">Create itemized service quotes with parts and labor, submit for driver approval, and auto-deduct inventory on acceptance.</p></div>
+
+<div class="callout callout-info"><span class="callout-icon"><i data-lucide="info" style="width:18px;height:18px;"></i></span><div>
+<p><strong>Quote Lifecycle:</strong> <code>DRAFT</code> → <code>SENT</code> → <code>APPROVED</code> / <code>REJECTED</code> / <code>REVISED</code></p>
+<p><strong>Side Effects:</strong> When a quote is submitted, the ServiceRequest status changes to <code>QUOTE_PENDING</code>. On approval, it changes to <code>QUOTE_ACCEPTED</code> and linked spare parts are atomically deducted from inventory.</p>
+</div></div>
+
+<h2>Create Quote</h2>
+<div class="endpoint-block" id="create-quote">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/jobs/<span class="param">{job_id}</span>/quotes</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Create a new service quote for a job. Requires the job to be in ARRIVED or DIAGNOSING status.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X POST {{base_url}}/api/v1/provider/jobs/{job_id}/quotes \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "notes": "Engine oil depleted. Full replacement needed."
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/jobs/{job_id}/quotes`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "notes": "Engine oil depleted. Full replacement needed."
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/jobs/{job_id}/quotes"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "notes": "Engine oil depleted. Full replacement needed."
+}
+
+resp = requests.post(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>notes</code></td><td>string</td><td>Diagnostic notes or description of work needed</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "id": 1, "status": "DRAFT", "job_id": 105, "provider_id": 5, "technician_id": 15, "notes": "Engine oil depleted.", "total_amount": "0.00", "items": [], "created_at": "2026-04-29T10:00:00Z" } }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Job is not in a quotable state.", "error_code": "INVALID_TRANSITION" }</pre></div></div>
+</div></div>
+<h2>Get Quote Detail</h2><div class="endpoint-block" id="quote-detail">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/quotes/<span class="param">{quote_id}</span></span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Retrieve a quote with all its line items.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "id": 1, "status": "DRAFT", "job_id": 105, "notes": "Engine oil depleted.", "total_amount": "750.00", "items": [ { "id": 1, "item_type": "PART", "description": "5W-30 Motor Oil", "quantity": 2, "unit_price": "250.00", "line_total": "500.00", "spare_part_id": 14 }, { "id": 2, "item_type": "LABOR", "description": "Oil change labor", "quantity": 1, "unit_price": "250.00", "line_total": "250.00", "spare_part_id": null } ] } }</pre></div></div>
+</div></div>
+<h2>Add Line Item</h2><div class="endpoint-block" id="add-item">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/quotes/<span class="param">{quote_id}</span>/items</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Add a part or labor line item to a DRAFT quote. Optionally link to inventory for auto-deduction.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X POST {{base_url}}/api/v1/provider/quotes/{quote_id}/items \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "item_type": "PART",
+  "description": "5W-30 Motor Oil",
+  "quantity": 2,
+  "unit_price": "250.00",
+  "spare_part_id": 14
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/quotes/{quote_id}/items`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "item_type": "PART",
+  "description": "5W-30 Motor Oil",
+  "quantity": 2,
+  "unit_price": "250.00",
+  "spare_part_id": 14
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/quotes/{quote_id}/items"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "item_type": "PART",
+  "description": "5W-30 Motor Oil",
+  "quantity": 2,
+  "unit_price": "250.00",
+  "spare_part_id": 14
+}
+
+resp = requests.post(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>item_type</code></td><td>string</td><td>PART or LABOR</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>description</code></td><td>string</td><td>Description of the item or service</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>quantity</code></td><td>integer</td><td>Quantity (must be > 0)</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>unit_price</code></td><td>string</td><td>Price per unit (decimal string)</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>spare_part_id</code></td><td>integer</td><td>Optional: links to inventory.SparePart for auto-deduction</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "id": 5, "item_type": "PART", "description": "5W-30 Motor Oil", "quantity": 2, "unit_price": "250.00", "line_total": "500.00", "spare_part_id": 14 } }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Quote is not in DRAFT status.", "error_code": "BAD_REQUEST" }</pre></div></div>
+</div></div>
+<h2>Remove Line Item</h2><div class="endpoint-block" id="remove-item">
+<div class="endpoint-header">
+  <span class="method-badge method-delete">DELETE</span>
+  <span class="endpoint-url">/api/v1/provider/quotes/<span class="param">{quote_id}</span>/items/<span class="param">{item_id}</span></span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Remove a line item from a DRAFT quote.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Item removed." }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Quote is not in DRAFT status.", "error_code": "BAD_REQUEST" }</pre></div></div>
+</div></div>
+<h2>Submit Quote to Driver</h2><div class="endpoint-block" id="submit-quote">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/quotes/<span class="param">{quote_id}</span>/submit</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Submit a DRAFT quote to the driver for approval. Changes quote status to SENT and job status to QUOTE_PENDING. Triggers push notification to driver.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Quote sent to driver for approval." }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Quote must have at least one item.", "error_code": "BAD_REQUEST" }</pre></div></div>
+</div></div>
+<h2>Driver Approves Quote</h2><div class="endpoint-block" id="approve-quote">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/quotes/<span class="param">{quote_id}</span>/approve</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Driver approves a SENT quote. Triggers inventory deduction for linked spare parts and changes job status to QUOTE_ACCEPTED.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-driver"><i data-lucide="car" style="width:12px;height:12px;"></i> Driver</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Quote approved. Inventory updated." }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Insufficient stock for Brake Pads (need 2, have 1).", "error_code": "INSUFFICIENT_STOCK" }</pre></div></div>
+</div></div>
+<h2>Driver Rejects Quote</h2><div class="endpoint-block" id="reject-quote">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/quotes/<span class="param">{quote_id}</span>/reject</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Driver rejects a SENT quote. The provider/technician can revise and resubmit.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-driver"><i data-lucide="car" style="width:12px;height:12px;"></i> Driver</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X POST {{base_url}}/api/v1/provider/quotes/{quote_id}/reject \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "rejection_reason": "Too expensive, will look for alternatives."
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/quotes/{quote_id}/reject`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "rejection_reason": "Too expensive, will look for alternatives."
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/quotes/{quote_id}/reject"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "rejection_reason": "Too expensive, will look for alternatives."
+}
+
+resp = requests.post(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>rejection_reason</code></td><td>string</td><td>Reason for rejection (shown to provider)</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Quote rejected." }</pre></div></div>
+</div></div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

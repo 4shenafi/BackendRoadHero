@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Error Handling — RoadHero API</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="errors.html" class="sidebar-link active"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header">
+  <h1><i data-lucide="alert-triangle" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-red);"></i> Error Handling</h1>
+  <p class="subtitle">Comprehensive guide to handling API errors gracefully in your integration.</p>
+</div>
+
+<h2>Error Response Format</h2>
+<div class="code-block"><pre>{
+  "status": "error",
+  "message": "Human-readable error description.",
+  "error_code": "MACHINE_READABLE_CODE"
+}</pre></div>
+
+<h2>Error Codes Reference</h2>
+<table>
+  <thead><tr><th>Error Code</th><th>HTTP</th><th>Description</th><th>How to Handle</th></tr></thead>
+  <tbody>
+    <tr><td><code>VALIDATION_ERROR</code></td><td>400</td><td>Missing or invalid field</td><td>Check request body fields</td></tr>
+    <tr><td><code>INVALID_CREDENTIALS</code></td><td>400</td><td>Wrong phone/password pair</td><td>Prompt user to re-enter</td></tr>
+    <tr><td><code>INVALID_OTP</code></td><td>400</td><td>Wrong or expired OTP</td><td>Request new OTP</td></tr>
+    <tr><td><code>PHONE_EXISTS</code></td><td>400</td><td>Phone number already registered</td><td>Direct to login</td></tr>
+    <tr><td><code>NOT_VERIFIED</code></td><td>400</td><td>Account not verified</td><td>Complete OTP verification</td></tr>
+    <tr><td><code>BAD_REQUEST</code></td><td>400</td><td>General bad request</td><td>Check request data</td></tr>
+    <tr><td><code>UNAUTHORIZED</code></td><td>401</td><td>Missing/invalid token</td><td>Re-authenticate</td></tr>
+    <tr><td><code>FORBIDDEN</code></td><td>403</td><td>Permission denied</td><td>Check user role</td></tr>
+    <tr><td><code>NOT_FOUND</code></td><td>404</td><td>Resource not found</td><td>Verify ID/path</td></tr>
+    <tr><td><code>CONFLICT</code></td><td>409</td><td>Duplicate resource</td><td>Resource already exists</td></tr>
+    <tr><td><code>CANNOT_CANCEL_ONGOING</code></td><td>400</td><td>Can't cancel active request</td><td>Wait for completion</td></tr>
+    <tr><td><code>REQUEST_NOT_COMPLETED</code></td><td>400</td><td>Trying to review non-completed job</td><td>Wait for status=COMPLETED</td></tr>
+    <tr><td><code>REVIEW_ALREADY_EXISTS</code></td><td>409</td><td>Already reviewed this request</td><td>One review per request</td></tr>
+    <tr><td><code>PROVIDER_OFFLINE</code></td><td>400</td><td>Provider not accepting requests</td><td>Choose another provider</td></tr>
+    <tr><td><code>SUBSCRIPTION_EXPIRED</code></td><td>402</td><td>Provider subscription expired</td><td>Renew subscription</td></tr>
+    <tr><td><code>INSUFFICIENT_STOCK</code></td><td>400</td><td>Not enough inventory</td><td>Reduce quantity</td></tr>
+    <tr><td><code>INVALID_TRANSITION</code></td><td>400</td><td>Invalid status transition </td><td>Check state machine docs</td></tr>
+    <tr><td><code>INVALID_PIN</code></td><td>401</td><td>Wrong technician PIN </td><td>Check PIN from provider</td></tr>
+    <tr><td><code>SERVICE_UNAVAILABLE</code></td><td>503</td><td>AI or external service down</td><td>Retry later</td></tr>
+  </tbody>
+</table>
+
+<h2>Debugging Tips</h2>
+<div class="callout callout-tip"><span class="callout-icon"><i data-lucide="lightbulb" style="width:18px;height:18px;"></i></span><div>
+  <p><strong>Always check:</strong> 1) Is the token valid? 2) Is the Content-Type set? 3) Are required fields present? 4) Are IDs valid?</p>
+</div></div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="assets/js/app.js"></script>
+</body></html>

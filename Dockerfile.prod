@@ -1,0 +1,76 @@
+FROM python:3.12-slim as builder
+
+# Set environment variables
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install system dependencies for PostGIS
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    gdal-bin \
+    libgdal-dev \
+    libgeos-dev \
+    libproj-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install python dependencies
+COPY requirements/ requirements/
+RUN pip wheel --no-cache-dir --no-deps --wheel-dir /usr/src/app/wheels -r requirements/prod.txt
+
+
+#########
+# FINAL #
+#########
+
+FROM python:3.12-slim
+
+# Create directory for the app user
+RUN mkdir -p /home/app
+
+# Create the app user
+RUN addgroup --system app && adduser --system --group app
+
+# Create the appropriate directories
+ENV HOME=/home/app
+ENV APP_HOME=/home/app/web
+RUN mkdir $APP_HOME
+RUN mkdir $APP_HOME/staticfiles
+RUN mkdir $APP_HOME/media
+WORKDIR $APP_HOME
+
+# Install dependencies required by runtime
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libpq-dev \
+    gdal-bin \
+    libgdal-dev \
+    libgeos-dev \
+    libproj-dev \
+    netcat-traditional \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=builder /usr/src/app/wheels /wheels
+COPY --from=builder /app/requirements /app/requirements
+RUN pip install --no-cache /wheels/*
+
+# Copy project
+COPY . $APP_HOME
+
+# Collect static files
+# Uses whitenoise so no S3 credentials needed at build time
+ENV DJANGO_SECRET_KEY=collectstatic-dummy-key
+ENV DJANGO_SETTINGS_MODULE=config.settings.prod
+ENV AWS_ACCESS_KEY_ID=dummy
+ENV AWS_SECRET_ACCESS_KEY=dummy
+RUN python manage.py collectstatic --noinput
+
+# Chown all the files to the app user
+RUN chown -R app:app $APP_HOME
+
+# Change to the app user
+USER app
+
+# Note: CMD will be overridden in docker-compose.prod.yml for web vs celery
+CMD ["daphne", "-b", "0.0.0.0", "-p", "8000", "config.asgi:application"]

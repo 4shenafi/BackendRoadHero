@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overview — RoadHero API</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="index.html" class="sidebar-link active"><i data-lucide="book-open"></i> Overview</a>
+<a href="authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header">
+  <h1>RoadHero API Documentation</h1>
+  <p class="subtitle">Complete integration guide for the RoadHero roadside assistance platform. Build driver apps, provider dashboards, and integrations with our REST API.</p>
+</div>
+
+<div class="callout callout-info"><span class="callout-icon"><i data-lucide="info" style="width:18px;height:18px;"></i></span><div>
+  <p><strong>Base URL:</strong> <code class="inline-code">https://roadhero.online/api/v1/</code></p>
+  <p class="mb-0"><strong>Version:</strong> v1 &nbsp;|&nbsp; <strong>Format:</strong> JSON &nbsp;|&nbsp; <strong>Auth:</strong> JWT Bearer Token</p>
+</div></div>
+
+<h2>API Overview</h2>
+<p>The RoadHero API is divided into two main sections:</p>
+<div class="card-grid">
+  <div class="card"><div class="card-icon"><i data-lucide="car-front"></i></div><h3>Driver API</h3><p>35+ endpoints for driver mobile app: authentication, vehicle management, provider discovery, service requests, payments, AI diagnostics, favorites, notifications, and support.</p></div>
+  <div class="card"><div class="card-icon"><i data-lucide="wrench"></i></div><h3>Provider API</h3><p>40+ endpoints for provider web dashboard: onboarding, job queue, technician management, inventory, revenue tracking, subscriptions, reviews, and support.</p></div>
+</div>
+
+<h2>Quick Start</h2>
+<div class="steps">
+  <div class="step"><h3>Register a Driver</h3>
+    <div class="code-block"><pre>POST /api/v1/driver/auth/register
+{
+  "phone_number": "+251911223344",
+  "full_name": "Abebe Kebede",
+  "password": "SecurePass123!"
+}</pre></div>
+  </div>
+  <div class="step"><h3>Verify OTP</h3>
+    <div class="code-block"><pre>POST /api/v1/driver/auth/verify-otp
+{ "phone_number": "+251911223344", "otp": "123456" }</pre></div>
+  </div>
+  <div class="step"><h3>Login & Get Token</h3>
+    <div class="code-block"><pre>POST /api/v1/driver/auth/login
+{ "phone_number": "+251911223344", "password": "SecurePass123!" }
+
+// Response → { "token": "eyJ...", "refresh": "eyJ..." }</pre></div>
+  </div>
+  <div class="step"><h3>Use Token in Requests</h3>
+    <div class="code-block"><pre>GET /api/v1/driver/users/me
+Authorization: Bearer eyJ...</pre></div>
+  </div>
+</div>
+
+<h2>Endpoint Summary</h2>
+<table>
+  <thead><tr><th>Section</th><th>Base Path</th><th>Endpoints</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Driver Auth</td><td><code>/api/v1/driver/auth/</code></td><td>7</td><td>Register, login, OTP, password reset</td></tr>
+    <tr><td>Driver Profile</td><td><code>/api/v1/driver/users/</code></td><td>5</td><td>Profile, settings, payment methods</td></tr>
+    <tr><td>Driver Vehicles</td><td><code>/api/v1/driver/vehicles/</code></td><td>3</td><td>Vehicle CRUD</td></tr>
+    <tr><td>Provider Discovery</td><td><code>/api/v1/driver/providers/</code></td><td>3</td><td>Nearby search, detail, spare parts</td></tr>
+    <tr><td>Service Requests</td><td><code>/api/v1/driver/requests/</code></td><td>9</td><td>Create, track, cancel, rebook, review, payments</td></tr>
+    <tr><td>Driver Misc</td><td><code>/api/v1/driver/</code></td><td>6</td><td>AI, favorites, notifications, utils</td></tr>
+    <tr><td>Meta Data</td><td><code>/api/v1/driver/meta/</code></td><td>3</td><td>Makes, models, service types</td></tr>
+    <tr><td>Driver Support</td><td><code>/api/v1/driver/support/</code></td><td>4</td><td>Support & dispute threads, messages</td></tr>
+    <tr><td>Provider Auth</td><td><code>/api/v1/provider/auth/</code></td><td>2</td><td>Register, login</td></tr>
+    <tr><td>Onboarding</td><td><code>/api/v1/provider/onboarding/</code></td><td>3</td><td>Business, location, verification</td></tr>
+    <tr><td>Dashboard</td><td><code>/api/v1/provider/dashboard/</code></td><td>1</td><td>Metrics overview</td></tr>
+    <tr><td>Profile</td><td><code>/api/v1/provider/profile/</code></td><td>6</td><td>Settings, availability, notification prefs, password</td></tr>
+    <tr><td>Services</td><td><code>/api/v1/provider/services/</code></td><td>3</td><td>Service catalog CRUD</td></tr>
+    <tr><td>Technicians</td><td><code>/api/v1/provider/technicians/</code></td><td>4</td><td>Technician CRUD</td></tr>
+    <tr><td>Inventory</td><td><code>/api/v1/provider/inventory/</code></td><td>4</td><td>Spare parts management</td></tr>
+    <tr><td>Jobs</td><td><code>/api/v1/provider/jobs/</code></td><td>5</td><td>Accept, reject, status, finalize</td></tr>
+    <tr><td>Revenue</td><td><code>/api/v1/provider/revenue/</code></td><td>3</td><td>Transactions, walk-in, export</td></tr>
+    <tr><td>Subscriptions</td><td><code>/api/v1/provider/subscriptions/</code></td><td>3</td><td>Status, proof, payment</td></tr>
+    <tr><td>Reviews</td><td><code>/api/v1/provider/reviews/</code></td><td>3</td><td>List, reply, resolve</td></tr>
+    <tr><td>Provider Misc</td><td><code>/api/v1/provider/</code></td><td>3</td><td>Messages, notifications, utils</td></tr>
+    <tr><td>Provider Support</td><td><code>/api/v1/provider/support/</code></td><td>5</td><td>Threads, messages, resolution</td></tr>
+    <tr><td>Webhooks</td><td><code>/api/v1/webhooks/</code></td><td>1</td><td>Chapa payment callback</td></tr>
+    <tr style="background:rgba(74,222,128,0.08);"><td>🆕 Tech Auth</td><td><code>/api/v1/provider/auth/tech/</code></td><td>2</td><td>PIN-based technician login + creation</td></tr>
+    <tr style="background:rgba(74,222,128,0.08);"><td>🆕 Quote Engine</td><td><code>/api/v1/provider/quotes/</code></td><td>7</td><td>Create, items, submit, approve/reject</td></tr>
+    <tr style="background:rgba(74,222,128,0.08);"><td>🆕 Technician App</td><td><code>/api/v1/provider/tech/</code></td><td>4</td><td>Profile, jobs, status updates, history</td></tr>
+    <tr style="background:rgba(74,222,128,0.08);"><td>🆕 Analytics</td><td><code>/api/v1/provider/analytics/</code></td><td>3</td><td>Revenue, top parts, tech performance</td></tr>
+  </tbody>
+</table>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="assets/js/app.js"></script>
+</body></html>

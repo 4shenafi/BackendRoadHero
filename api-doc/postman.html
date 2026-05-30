@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Postman Collection — RoadHero API</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="postman.html" class="sidebar-link active"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header">
+  <h1><i data-lucide="send" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-orange);"></i> Postman Collection</h1>
+  <p class="subtitle">Pre-built collection with 137 requests covering all API endpoints with valid, invalid, and edge-case variations.</p>
+</div>
+
+<h2>Import Collection</h2>
+<div class="steps">
+  <div class="step"><h3>Download Files</h3><p>Get <code>RoadHero_API.postman_collection.json</code> and <code>RoadHero_API.postman_environment.json</code> from the <code>postman/</code> directory.</p></div>
+  <div class="step"><h3>Import into Postman</h3><p>Open Postman → <strong>Import</strong> → Drag both JSON files.</p></div>
+  <div class="step"><h3>Set Environment</h3><p>Select <strong>"RoadHero Local"</strong> from the environment dropdown (top-right).</p></div>
+</div>
+
+<h2>Environment Variables</h2>
+<table>
+  <thead><tr><th>Variable</th><th>Description</th><th>Auto-populated?</th></tr></thead>
+  <tbody>
+    <tr><td><code>base_url</code></td><td>API base URL</td><td>Default: https://roadhero.online</td></tr>
+    <tr><td><code>access_token</code></td><td>Driver JWT token</td><td>Manual — from login response</td></tr>
+    <tr><td><code>provider_access_token</code></td><td>Provider JWT token</td><td>Manual — from provider login</td></tr>
+    <tr><td><code>refresh_token</code></td><td>Driver refresh token</td><td>Manual — from login</td></tr>
+    <tr><td><code>vehicle_id</code></td><td>Vehicle ID</td><td>After creating vehicle</td></tr>
+    <tr><td><code>provider_id</code></td><td>Provider user ID</td><td>After registering provider</td></tr>
+    <tr><td><code>request_id</code></td><td>Service request ID</td><td>After creating request</td></tr>
+    <tr><td><code>job_id</code></td><td>Job ID (=request_id)</td><td>After creating request</td></tr>
+    <tr><td><code>technician_id</code></td><td>Technician ID</td><td>After adding technician</td></tr>
+    <tr><td><code>service_id</code></td><td>Custom service ID</td><td>After adding service</td></tr>
+    <tr><td><code>part_id</code></td><td>Spare part ID</td><td>After adding inventory</td></tr>
+  </tbody>
+</table>
+
+<h2>Collection Structure</h2>
+<div class="code-block"><pre>🚗 Driver App (72 requests)
+├── Meta & Reference Data ─── 3 requests
+├── Authentication ─────────── 15 requests (valid + invalid + edge cases)
+├── Profile & Settings ─────── 9 requests
+├── Vehicles ───────────────── 7 requests
+├── Provider Discovery ─────── 8 requests
+├── Service Requests ──────── 14 requests
+├── AI Diagnostics ─────────── 3 requests
+├── Favorites ──────────────── 5 requests
+├── Notifications ──────────── 4 requests
+└── Utilities ──────────────── 2 requests
+
+🔧 Provider Web App (65 requests)
+├── Authentication ──────────── 6 requests
+├── Onboarding ─────────────── 3 requests
+├── Dashboard ──────────────── 2 requests
+├── Profile & Availability ── 5 requests
+├── Service Catalog ────────── 5 requests
+├── Technician Management ──── 5 requests
+├── Inventory ──────────────── 8 requests
+├── Job Queue ──────────────── 12 requests
+├── In-Job Messaging ───────── 4 requests
+├── Revenue ────────────────── 7 requests
+├── Subscriptions ──────────── 4 requests
+├── Reviews ────────────────── 3 requests
+├── Notifications ──────────── 1 request
+└── Utilities ──────────────── 2 requests</pre></div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="assets/js/app.js"></script>
+</body></html>

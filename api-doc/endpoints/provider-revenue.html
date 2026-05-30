@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revenue, Subscriptions & Reviews — RoadHero API</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="../index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="../index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="../authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="../concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="../endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="../endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="../endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="../endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="../endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="../endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="../endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="../endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="../endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="../endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="../endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="../endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="../endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="../endpoints/provider-revenue.html" class="sidebar-link active"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="../endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="../endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="../endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="../endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="../endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="../endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="../workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="../errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="../postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header"><h1><i data-lucide="banknote" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-blue);"></i> Revenue, Subscriptions & Reviews</h1>
+<p class="subtitle">Revenue tracking, subscription management, and review handling.</p></div>
+<h2>Revenue</h2>
+<div class="endpoint-block" id="rev-list">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/revenue/transactions</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List revenue transactions.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="filter" style="width:14px;height:14px;"></i> Query Parameters</h4><table><thead><tr><th>Param</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>date_from</code></td><td>date</td><td>Start date filter</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>date_to</code></td><td>date</td><td>End date filter</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>type</code></td><td>string</td><td>WALK_IN, JOB, or all</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": [{ "id": 1, "type": "JOB", "amount": 3500.00, "payment_method": "CASH", "service_provided": "Towing", "internal_notes": "...", "created_at": "2026-04-17T12:00:00Z" }] }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="rev-walkin">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/revenue/walk-in</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Log manual walk-in revenue.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X POST {{base_url}}/api/v1/provider/revenue/walk-in \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "amount": 1200.0,
+  "payment_method": "TELEBIRR",
+  "service_provided": "Oil change",
+  "technician_id": 1,
+  "internal_notes": "Regular customer"
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/revenue/walk-in`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "amount": 1200.0,
+  "payment_method": "TELEBIRR",
+  "service_provided": "Oil change",
+  "technician_id": 1,
+  "internal_notes": "Regular customer"
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/revenue/walk-in"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "amount": 1200.0,
+  "payment_method": "TELEBIRR",
+  "service_provided": "Oil change",
+  "technician_id": 1,
+  "internal_notes": "Regular customer"
+}
+
+resp = requests.post(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>amount</code></td><td>decimal</td><td>Revenue amount in ETB</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>payment_method</code></td><td>string</td><td>CASH, TELEBIRR, CHAPA, CBE, BANK_TRANSFER</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>service_provided</code></td><td>string</td><td>Service description</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>technician_id</code></td><td>integer</td><td>Assigned technician ID</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>internal_notes</code></td><td>string</td><td>Private notes (not visible to driver)</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+</div></div>
+<div class="endpoint-block" id="rev-export">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/revenue/export</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Download revenue as CSV.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="filter" style="width:14px;height:14px;"></i> Query Parameters</h4><table><thead><tr><th>Param</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>date_from</code></td><td>date</td><td>Start date</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>date_to</code></td><td>date</td><td>End date</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>Content-Type: text/csv — CSV file download</pre></div></div>
+</div></div>
+<h2>Subscriptions</h2><div class="endpoint-block" id="sub-status">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/subscriptions/status</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Get current subscription status.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "status": "ACTIVE", "days_remaining": 22, "expires_on": "2026-04-10T..." } }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="sub-proof">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/subscriptions/submit-proof</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Submit manual payment proof (multipart/form-data).</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>multipart/form-data</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X POST {{base_url}}/api/v1/provider/subscriptions/submit-proof \
+  -H "Authorization: Bearer {{access_token}}" \
+  -F "transaction_reference=CBE-TXN-001" \
+  -F "receipt_image=@/path/to/file" \
+  -F "payment_method=CBE"</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/subscriptions/submit-proof`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`
+  },
+  const formData = new FormData();
+  formData.append("transaction_reference", "CBE-TXN-001");
+  formData.append("receipt_image", fileInput.files[0]);
+  formData.append("payment_method", "CBE");
+  body: formData
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/subscriptions/submit-proof"
+headers = {"Authorization": f"Bearer {access_token}"}
+files = {
+  "receipt_image": open("file.jpg", "rb")
+}
+data = {
+  "transaction_reference": "CBE-TXN-001",
+  "payment_method": "CBE"
+}
+
+resp = requests.post(url, headers=headers, files=files, data=data)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>transaction_reference</code></td><td>string</td><td>Bank transaction ref</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>receipt_image</code></td><td>file</td><td>Receipt image file</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>payment_method</code></td><td>string</td><td>Payment method used</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Payment proof submitted. Awaiting admin review." }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="sub-pay">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/subscriptions/pay</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Initiate Chapa/Telebirr gateway payment.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "checkout_url": "https://checkout.chapa.co/...", "tx_ref": "RH-abc123" } }</pre></div></div>
+</div></div>
+<h2>Reviews</h2><div class="endpoint-block" id="review-list">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/reviews/</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List reviews with stats.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "overall_rating": 4.7, "response_rate_percentage": 92.5, "total_reviews": 34, "reviews": [...] } }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="review-reply">
+<div class="endpoint-header">
+  <span class="method-badge method-post">POST</span>
+  <span class="endpoint-url">/api/v1/provider/reviews/<span class="param">{id}</span>/reply</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Reply to a review. Driver receives a push notification.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X POST {{base_url}}/api/v1/provider/reviews/{id}/reply \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "reply_message": "Thank you!",
+  "mark_resolved": true
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/reviews/{id}/reply`, {
+  method: "POST",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "reply_message": "Thank you!",
+  "mark_resolved": true
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/reviews/{id}/reply"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "reply_message": "Thank you!",
+  "mark_resolved": true
+}
+
+resp = requests.post(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>reply_message</code></td><td>string</td><td>Reply text</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>mark_resolved</code></td><td>boolean</td><td>Mark issue resolved</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Review reply saved." }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Already replied.", "error_code": "ALREADY_REPLIED" }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="review-resolve">
+<div class="endpoint-header">
+  <span class="method-badge method-patch">PATCH</span>
+  <span class="endpoint-url">/api/v1/provider/reviews/<span class="param">{id}</span>/resolve</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Mark a negative review as resolved (shows 'issue resolved' badge to drivers).</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-provider"><i data-lucide="wrench" style="width:12px;height:12px;"></i> Provider</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {provider_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X PATCH {{base_url}}/api/v1/provider/reviews/{id}/resolve \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "resolution_note": "Issue was resolved with customer."
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/reviews/{id}/resolve`, {
+  method: "PATCH",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "resolution_note": "Issue was resolved with customer."
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/reviews/{id}/resolve"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "resolution_note": "Issue was resolved with customer."
+}
+
+resp = requests.patch(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>resolution_note</code></td><td>string</td><td>Optional note about resolution</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Review marked as resolved." }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Review not found.", "error_code": "NOT_FOUND" }</pre></div></div>
+</div></div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

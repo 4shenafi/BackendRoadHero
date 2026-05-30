@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Technician App — RoadHero API</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="../index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="../index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="../authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="../concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="../endpoints/driver-meta.html" class="sidebar-link"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="../endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="../endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="../endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="../endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="../endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="../endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="../endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="../endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="../endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="../endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="../endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="../endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="../endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="../endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="../endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="../endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="../endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="../endpoints/tech-app.html" class="sidebar-link active"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="../endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="../workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="../errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="../postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header"><h1><i data-lucide="hard-hat" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-green);"></i> Technician App Endpoints</h1>
+<p class="subtitle">Endpoints for the technician mobile sub-app. View assigned jobs, update statuses, and manage job history.</p></div>
+
+<div class="callout callout-info"><span class="callout-icon"><i data-lucide="info" style="width:18px;height:18px;"></i></span><div>
+<p><strong>Auth Required:</strong> All endpoints require a Technician JWT from <code>POST /api/v1/provider/auth/tech/login</code>.</p>
+<p><strong>Status Transitions (Tech):</strong> <code>ARRIVED → DIAGNOSING → QUOTE_PENDING → QUOTE_ACCEPTED → IN_PROGRESS → COMPLETED</code></p>
+</div></div>
+
+<h2>Technician Profile</h2>
+<div class="endpoint-block" id="tech-profile">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/tech/profile</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Get the authenticated technician's profile, skills, and parent provider info.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {technician_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "id": 15, "user_id": 142, "full_name": "Mike Smith", "phone_number": "+251911888999", "skills": ["Jumpstart", "Oil Change"], "provider": { "id": 5, "business_name": "Haile Auto", "is_online": true } } }</pre></div></div>
+</div></div>
+<h2>Active Job Queue</h2><div class="endpoint-block" id="tech-jobs">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/tech/jobs</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List active jobs for the technician's provider. Shows jobs in non-terminal statuses.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {technician_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="filter" style="width:14px;height:14px;"></i> Query Parameters</h4><table><thead><tr><th>Param</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>string</td><td>Filter by status (e.g. ARRIVED, IN_PROGRESS)</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": [ { "id": 42, "status": "ARRIVED", "service_type": "Oil Change", "driver": { "id": 10, "name": "Abebe K.", "phone": "+251911..." }, "vehicle": { "make": "Toyota", "model": "Corolla", "year": 2020, "plate": "AA-12345" }, "incident_location": { "lat": 9.019, "lng": 38.752, "address": "Bole Road" }, "created_at": "2026-04-29T08:00:00Z" } ] }</pre></div></div>
+</div></div>
+<h2>Update Job Status</h2><div class="endpoint-block" id="tech-status">
+<div class="endpoint-header">
+  <span class="method-badge method-patch">PATCH</span>
+  <span class="endpoint-url">/api/v1/provider/tech/jobs/<span class="param">{job_id}</span>/status</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>Advance the job through the V2 state machine. Triggers push notification to the driver on each transition.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {technician_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="braces" style="width:14px;height:14px;"></i> Request Body</h4>
+<div class="code-tabs">
+<div class="code-tab-nav">
+  <button class="code-tab-btn active" data-tab="curl"><i data-lucide="terminal" style="width:13px;height:13px;"></i> cURL</button>
+  <button class="code-tab-btn" data-tab="js"><i data-lucide="file-json" style="width:13px;height:13px;"></i> JavaScript</button>
+  <button class="code-tab-btn" data-tab="py"><i data-lucide="file-code-2" style="width:13px;height:13px;"></i> Python</button>
+</div>
+<div class="code-tab-content active" data-pane="curl">
+<div class="code-block"><div class="code-header"><span class="label">Request</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>curl -X PATCH {{base_url}}/api/v1/provider/tech/jobs/{job_id}/status \
+  -H "Authorization: Bearer {{access_token}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "status": "DIAGNOSING"
+}'</pre>
+</div></div>
+<div class="code-tab-content" data-pane="js">
+<div class="code-block"><div class="code-header"><span class="label">JavaScript (fetch)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>const res = await fetch(`${BASE_URL}/api/v1/provider/tech/jobs/{job_id}/status`, {
+  method: "PATCH",
+  headers: {
+    "Authorization": `Bearer ${accessToken}`,
+    "Content-Type": "application/json"
+  },
+  body: JSON.stringify({
+  "status": "DIAGNOSING"
+})
+});
+const data = await res.json();</pre>
+</div></div>
+<div class="code-tab-content" data-pane="py">
+<div class="code-block"><div class="code-header"><span class="label">Python (requests)</span><button class="code-copy"><i data-lucide="copy" style="width:12px;height:12px;"></i> Copy</button></div>
+<pre>import requests
+
+url = f"{base_url}/api/v1/provider/tech/jobs/{job_id}/status"
+headers = {"Authorization": f"Bearer {access_token}"}
+body = {
+  "status": "DIAGNOSING"
+}
+
+resp = requests.patch(url, headers=headers, json=body)
+data = resp.json()</pre>
+</div></div>
+</div>
+<table><thead><tr><th>Field</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>status</code></td><td>string</td><td>New status. Valid values depend on current status (see transition table below).</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "message": "Status updated to DIAGNOSING." }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Cannot transition from ARRIVED to COMPLETED.", "error_code": "INVALID_TRANSITION" }</pre></div></div>
+</div></div>
+<div class="callout callout-info"><span class="callout-icon"><i data-lucide="info" style="width:18px;height:18px;"></i></span><div>
+<p><strong>Status Transition Table:</strong></p>
+<table>
+<thead><tr><th>Current Status</th><th>Valid Next Statuses</th></tr></thead>
+<tbody>
+<tr><td><code>ARRIVED</code></td><td><code>IN_PROGRESS</code>, <code>DIAGNOSING</code></td></tr>
+<tr><td><code>DIAGNOSING</code></td><td><code>QUOTE_PENDING</code> (via quote submit)</td></tr>
+<tr><td><code>QUOTE_ACCEPTED</code></td><td><code>IN_PROGRESS</code></td></tr>
+<tr><td><code>IN_PROGRESS</code></td><td><code>COMPLETED</code></td></tr>
+</tbody>
+</table>
+</div></div><h2>Job History</h2><div class="endpoint-block" id="tech-history">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/provider/tech/jobs/history</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List completed/cancelled jobs for the technician's provider. Paginated.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-auth"><i data-lucide="shield" style="width:12px;height:12px;"></i> Authenticated</span><span class="perm-badge perm-auth"><i data-lucide="hard-hat" style="width:12px;height:12px;"></i> Technician</span></p>
+<h4><i data-lucide="heading" style="width:14px;height:14px;"></i> Headers</h4><table><thead><tr><th>Header</th><th>Value</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>Authorization</code></td><td>Bearer {technician_access_token}</td><td><span class="required">Required</span></td></tr>
+<tr><td><code>Content-Type</code></td><td>application/json</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="filter" style="width:14px;height:14px;"></i> Query Parameters</h4><table><thead><tr><th>Param</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>page</code></td><td>integer</td><td>Page number (default: 1)</td><td><span class="optional">Optional</span></td></tr>
+<tr><td><code>page_size</code></td><td>integer</td><td>Items per page (default: 20)</td><td><span class="optional">Optional</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": { "count": 45, "next": "?page=2", "previous": null, "results": [ { "id": 38, "status": "COMPLETED", "service_type": "Tire Change", "driver": { "name": "Abebe" }, "completed_at": "2026-04-28T16:30:00Z", "final_price": "1500.00" } ] } }</pre></div></div>
+</div></div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../assets/js/app.js"></script>
+</body></html>

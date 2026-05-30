@@ -1,0 +1,17 @@
+-r base.txt
+
+# Production server
+gunicorn>=22.0,<23.0
+daphne>=4.1,<5.0
+
+# Error tracking
+sentry-sdk>=2.0,<3.0
+
+# S3 storage backend
+django-storages[boto3]>=1.14,<2.0
+
+# Static file serving
+whitenoise>=6.5,<7.0
+
+# Railway DATABASE_URL parsing
+dj-database-url>=2.1,<3.0

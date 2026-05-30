@@ -1,0 +1,246 @@
+{% extends "admin/base_site.html" %}
+{% load i18n static %}
+
+{% block content %}
+<style>
+    .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+        background: #fff;
+        border-radius: 8px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+        border-left: 4px solid #2c3e50;
+    }
+
+    .kpi-card.warn {
+        border-left-color: #e67e22;
+    }
+
+    .kpi-card.danger {
+        border-left-color: #e74c3c;
+    }
+
+    .kpi-card.success {
+        border-left-color: #27ae60;
+    }
+
+    .kpi-card.info {
+        border-left-color: #2980b9;
+    }
+
+    .kpi-card .kpi-label {
+        font-size: .8rem;
+        text-transform: uppercase;
+        color: #7f8c8d;
+        letter-spacing: .5px;
+        margin-bottom: .35rem;
+    }
+
+    .kpi-card .kpi-value {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        line-height: 1.2;
+    }
+
+    .kpi-card .kpi-value.highlight {
+        color: #e74c3c;
+    }
+
+    .dash-section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 1.25rem 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+        margin-bottom: 1.5rem;
+    }
+
+    .dash-section h3 {
+        margin: 0 0 1rem;
+        font-size: 1rem;
+        color: #2c3e50;
+        border-bottom: 2px solid #ecf0f1;
+        padding-bottom: .5rem;
+    }
+
+    .dash-section h3 i {
+        margin-right: .5rem;
+        color: #e67e22;
+    }
+
+    .dash-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: .875rem;
+    }
+
+    .dash-table th {
+        text-align: left;
+        padding: .5rem .75rem;
+        background: #f8f9fa;
+        color: #7f8c8d;
+        font-weight: 600;
+        font-size: .75rem;
+        text-transform: uppercase;
+    }
+
+    .dash-table td {
+        padding: .5rem .75rem;
+        border-bottom: 1px solid #ecf0f1;
+    }
+
+    .dash-table tr:hover {
+        background: #fafbfc;
+    }
+
+    .badge-status {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 12px;
+        font-size: .75rem;
+        font-weight: 600;
+    }
+
+    .badge-pending {
+        background: #ffeaa7;
+        color: #856404;
+    }
+
+    .badge-cancelled {
+        background: #fab1a0;
+        color: #721c24;
+    }
+
+    .badge-rejected {
+        background: #fdcb6e;
+        color: #856404;
+    }
+
+    .btn-review {
+        display: inline-block;
+        padding: 3px 12px;
+        background: #2980b9;
+        color: #fff;
+        border-radius: 4px;
+        font-size: .75rem;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .btn-review:hover {
+        background: #1a5276;
+        color: #fff;
+    }
+
+    .dash-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    @media (max-width: 900px) {
+        .dash-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<!-- KPI Cards -->
+<div class="kpi-grid">
+    <div class="kpi-card success">
+        <div class="kpi-label"><i class="fas fa-users"></i> Active Drivers</div>
+        <div class="kpi-value">{{ kpi.active_drivers }}</div>
+    </div>
+    <div class="kpi-card {% if kpi.pending_verifications > 0 %}danger{% else %}info{% endif %}">
+        <div class="kpi-label"><i class="fas fa-exclamation-triangle"></i> Pending Verifications</div>
+        <div class="kpi-value {% if kpi.pending_verifications > 0 %}highlight{% endif %}">{{ kpi.pending_verifications }}</div>
+    </div>
+    <div class="kpi-card warn">
+        <div class="kpi-label"><i class="fas fa-headset"></i> Active Requests</div>
+        <div class="kpi-value">{{ kpi.active_requests }}</div>
+    </div>
+    <div class="kpi-card info">
+        <div class="kpi-label"><i class="fas fa-coins"></i> Monthly Revenue (ETB)</div>
+        <div class="kpi-value">{{ kpi.monthly_revenue }}</div>
+    </div>
+</div>
+
+<!-- Quick-Action Tables -->
+<div class="dash-grid">
+    <!-- Pending Verifications -->
+    <div class="dash-section">
+        <h3><i class="fas fa-store"></i> Pending Provider Verifications</h3>
+        {% if pending_providers %}
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>Business</th>
+                    <th>Owner</th>
+                    <th>Phone</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pp in pending_providers %}
+                <tr>
+                    <td>{{ pp.business_name|default:"—" }}</td>
+                    <td>{{ pp.user.full_name }}</td>
+                    <td>{{ pp.user.phone_number }}</td>
+                    <td><a href="/admin/users/providerprofile/{{ pp.pk }}/change/" class="btn-review">Review</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% if kpi.pending_verifications > 5 %}
+        <p style="margin-top:.75rem;font-size:.8rem;">
+            <a href="/admin/users/providerprofile/?verification_status__exact=PENDING">View all {{
+                kpi.pending_verifications }} pending →</a>
+        </p>
+        {% endif %}
+        {% else %}
+        <p style="color:#7f8c8d;">✅ No pending verifications.</p>
+        {% endif %}
+    </div>
+
+    <!-- Recent Cancelled / Rejected -->
+    <div class="dash-section">
+        <h3><i class="fas fa-times-circle"></i> Recent Cancelled / Rejected Jobs</h3>
+        {% if recent_cancelled %}
+        <table class="dash-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Driver</th>
+                    <th>Provider</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for sr in recent_cancelled %}
+                <tr>
+                    <td><a href="/admin/services/servicerequest/{{ sr.pk }}/change/">#{{ sr.pk }}</a></td>
+                    <td>{{ sr.driver.full_name|default:"—" }}</td>
+                    <td>{{ sr.provider.full_name|default:"—" }}</td>
+                    <td>
+                        {% if sr.status == "CANCELLED" %}
+                        <span class="badge-status badge-cancelled">Cancelled</span>
+                        {% else %}
+                        <span class="badge-status badge-rejected">Rejected</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p style="color:#7f8c8d;">✅ No recent issues.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

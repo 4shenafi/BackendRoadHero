@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meta & Reference Data — RoadHero API</title>
+<link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="header-logo">
+    <div class="logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span>RoadHero <span style="color:var(--text-muted);font-weight:400;">API Docs</span></span>
+  </div>
+  <div class="header-search">
+    <i data-lucide="search" class="search-icon-el"></i>
+    <input type="text" id="search-input" placeholder="Search endpoints, concepts…">
+    <kbd class="search-kbd">/</kbd>
+    <div id="search-results" class="search-results"></div>
+  </div>
+  <nav class="header-nav">
+    <a href="../index.html"><i data-lucide="book-open" style="width:14px;height:14px;"></i> Docs</a>
+    <a href="/api/docs/"><i data-lucide="code-2" style="width:14px;height:14px;"></i> Swagger</a>
+  </nav>
+</header>
+<div class="layout">
+<nav class="sidebar">
+<div class="sidebar-section"><span class="sidebar-section-title">GETTING STARTED</span>
+<a href="../index.html" class="sidebar-link"><i data-lucide="book-open"></i> Overview</a>
+<a href="../authentication.html" class="sidebar-link"><i data-lucide="shield-check"></i> Authentication</a>
+<a href="../concepts.html" class="sidebar-link"><i data-lucide="lightbulb"></i> Core Concepts</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">DRIVER API</span>
+<a href="../endpoints/driver-meta.html" class="sidebar-link active"><i data-lucide="database"></i> Meta & Reference</a>
+<a href="../endpoints/driver-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Auth</a>
+<a href="../endpoints/driver-profile.html" class="sidebar-link"><i data-lucide="user"></i> Profile & Settings</a>
+<a href="../endpoints/driver-vehicles.html" class="sidebar-link"><i data-lucide="car"></i> Vehicles</a>
+<a href="../endpoints/driver-providers.html" class="sidebar-link"><i data-lucide="search"></i> Provider Discovery</a>
+<a href="../endpoints/driver-requests.html" class="sidebar-link"><i data-lucide="clipboard-list"></i> Service Requests</a>
+<a href="../endpoints/driver-misc.html" class="sidebar-link"><i data-lucide="puzzle"></i> AI, Favorites, Notif.</a>
+<a href="../endpoints/driver-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">PROVIDER API</span>
+<a href="../endpoints/provider-auth.html" class="sidebar-link"><i data-lucide="lock-keyhole"></i> Auth & Onboarding</a>
+<a href="../endpoints/provider-dashboard.html" class="sidebar-link"><i data-lucide="layout-dashboard"></i> Dashboard & Profile</a>
+<a href="../endpoints/provider-services.html" class="sidebar-link"><i data-lucide="wrench"></i> Services & Techs</a>
+<a href="../endpoints/provider-inventory.html" class="sidebar-link"><i data-lucide="package"></i> Inventory</a>
+<a href="../endpoints/provider-jobs.html" class="sidebar-link"><i data-lucide="zap"></i> Job Queue</a>
+<a href="../endpoints/provider-revenue.html" class="sidebar-link"><i data-lucide="banknote"></i> Revenue & Subs</a>
+<a href="../endpoints/provider-misc.html" class="sidebar-link"><i data-lucide="message-circle"></i> Messaging & More</a>
+<a href="../endpoints/provider-support.html" class="sidebar-link"><i data-lucide="message-square"></i> Support & Disputes</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">ENHANCEMENTS</span>
+<a href="../endpoints/tech-auth.html" class="sidebar-link"><i data-lucide="key-round"></i> Technician Auth</a>
+<a href="../endpoints/quote-engine.html" class="sidebar-link"><i data-lucide="receipt"></i> Quote Engine</a>
+<a href="../endpoints/tech-app.html" class="sidebar-link"><i data-lucide="hard-hat"></i> Technician App</a>
+<a href="../endpoints/analytics.html" class="sidebar-link"><i data-lucide="bar-chart-3"></i> Analytics</a>
+</div>
+<div class="sidebar-section"><span class="sidebar-section-title">RESOURCES</span>
+<a href="../workflows.html" class="sidebar-link"><i data-lucide="git-branch"></i> Workflows</a>
+<a href="../errors.html" class="sidebar-link"><i data-lucide="alert-triangle"></i> Error Handling</a>
+<a href="../postman.html" class="sidebar-link"><i data-lucide="send"></i> Postman Collection</a>
+</div>
+</nav>
+
+<main class="main"><div class="content">
+
+<div class="page-header"><h1><i data-lucide="database" style="width:32px;height:32px;vertical-align:text-bottom;margin-right:8px;color:var(--accent-primary);"></i> Meta & Reference Data</h1>
+<p class="subtitle">Public endpoints for populating dropdowns. No authentication required.</p></div>
+<div class="endpoint-block" id="get-makes">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/driver/meta/vehicle-makes</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List all vehicle makes for dropdown population.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-public"><i data-lucide="globe" style="width:12px;height:12px;"></i> Public</span></p>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": [{ "id": 1, "name": "Toyota" }, { "id": 2, "name": "Nissan" }, ...] }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="get-models">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/driver/meta/vehicle-makes/<span class="param">{make_id}</span>/models</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List all models for a specific make.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-public"><i data-lucide="globe" style="width:12px;height:12px;"></i> Public</span></p>
+<h4><i data-lucide="filter" style="width:14px;height:14px;"></i> Query Parameters</h4><table><thead><tr><th>Param</th><th>Type</th><th>Description</th><th>Required</th></tr></thead><tbody>
+<tr><td><code>make_id</code></td><td>integer</td><td>Car make ID (path param)</td><td><span class="required">Required</span></td></tr>
+</tbody></table>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": [{ "id": 1, "name": "Corolla" }, { "id": 2, "name": "Camry" }, ...] }</pre></div></div>
+<h4><i data-lucide="x-circle" style="width:14px;height:14px;color:var(--accent-red);"></i> Error Response</h4>
+<div class="response-block"><span class="response-status status-4xx">4xx Error</span>
+<div class="code-block"><pre>{ "status": "error", "message": "Make not found.", "error_code": "NOT_FOUND" }</pre></div></div>
+</div></div>
+<div class="endpoint-block" id="get-services">
+<div class="endpoint-header">
+  <span class="method-badge method-get">GET</span>
+  <span class="endpoint-url">/api/v1/driver/meta/service-types</span>
+  <span class="toggle-arrow"><i data-lucide="chevron-down" style="width:16px;height:16px;"></i></span>
+</div>
+<div class="endpoint-body">
+<p>List all available service categories.</p>
+<p><strong>Permissions:</strong> <span class="perm-badge perm-public"><i data-lucide="globe" style="width:12px;height:12px;"></i> Public</span></p>
+<h4><i data-lucide="check-circle-2" style="width:14px;height:14px;color:var(--accent-green);"></i> Success Response</h4>
+<div class="response-block"><span class="response-status status-2xx">200 OK</span>
+<div class="code-block"><pre>{ "status": "success", "data": [{ "id": 1, "name": "Towing Service", "description": "..." }, ...] }</pre></div></div>
+</div></div>
+
+</div></main>
+</div>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<script>lucide.createIcons();</script>
+<script src="../assets/js/app.js"></script>
+</body></html>
